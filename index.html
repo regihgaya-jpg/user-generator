@@ -1,0 +1,57 @@
+here<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مولد يوزرات رباعية فخمة</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #121212; color: white; padding: 50px; }
+        button { background: #ff0050; color: white; border: none; padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 5px; }
+        .user-box { margin-top: 20px; font-size: 32px; font-weight: bold; color: #00f2fe; }
+    </style>
+</head>
+<body>
+
+    <h2>🔥 مولد اليوزرات الرباعية المميزة 🔥</h2>
+    <p>اضغطي على الزر لتوليد ميكس رباعي قوي:</p>
+    
+    <button onclick="generateUser()">توليد يوزر</button>
+    
+    <div class="user-box" id="result">---</div>
+
+    <script>
+        const sharpLetters = ['x', 'z', 'v', 'q', 'k', 'j'];
+        const francoNumbers = ['3', '7', '9', '4', '2'];
+        const symbols = ['_', '.'];
+        const allLetters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
+        function generateUser() {
+            const types = [1, 2, 3];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            let username = "";
+
+            if (randomType === 1) {
+                // حرف حاد + رمز + رقم + حرف حاد
+                username = sharpLetters[Math.floor(Math.random() * sharpLetters.length)] +
+                           symbols[Math.floor(Math.random() * symbols.length)] +
+                           francoNumbers[Math.floor(Math.random() * francoNumbers.length)] +
+                           sharpLetters[Math.floor(Math.random() * sharpLetters.length)];
+            } else if (randomType === 2) {
+                // حرف حاد + حرف عادي + رقمين
+                username = sharpLetters[Math.floor(Math.random() * sharpLetters.length)] +
+                           allLetters[Math.floor(Math.random() * allLetters.length)] +
+                           francoNumbers[Math.floor(Math.random() * francoNumbers.length)] +
+                           francoNumbers[Math.floor(Math.random() * francoNumbers.length)];
+            } else {
+                // حرف مكرر بالطرفين وبنصهم رمز ورقم
+                let char = sharpLetters[Math.floor(Math.random() * sharpLetters.length)];
+                username = char +
+                           symbols[Math.floor(Math.random() * symbols.length)] +
+                           francoNumbers[Math.floor(Math.random() * francoNumbers.length)] +
+                           char;
+            }
+
+            document.getElementById('result').innerText = username;
+        }
+    </script>
+</body>
+</html>
